@@ -1,0 +1,795 @@
+/* Polished custom style layer
+   Put this file AFTER normalize.css, skeleton.css, and nu_main.css in your HTML. */
+
+@import url("https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&display=swap");
+
+:root {
+    --bg: #f8dce8;
+    --bg-soft: #fff7fb;
+    --panel: #ffffff;
+    --panel-deep: #f5c9dc;
+    --ink: #4b2540;
+    --muted: #73546b;
+    --accent: #c55c91;
+
+    --accent-dark: #7c2e59;
+    --accent-light: #ffd6e7;
+    --line: rgba(124, 46, 89, 0.18);
+    --shadow: 0 12px 28px rgba(92, 39, 72, 0.16);
+    --radius-lg: 26px;
+    --radius-md: 18px;
+    --radius-sm: 12px;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    color: var(--ink);
+
+    /*background gradient*/
+    background:
+        radial-gradient(circle at top left, rgba(255, 255, 255, 0.9), transparent 32rem),
+        linear-gradient(135deg, #fdeaf2 0%, var(--bg) 48%, #eadcff 100%);
+    font-family: "Comfortaa", "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+/* ---------- Text ---------- */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: var(--accent-dark);
+    font-family: "Comfortaa", "Helvetica Neue", Arial, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+}
+
+h1 {
+    font-size: clamp(2.4rem, 5vw, 5rem);
+}
+
+h2 {
+    font-size: clamp(2rem, 4vw, 4rem);
+}
+
+h3 {
+    font-size: clamp(1.5rem, 3vw, 2.4rem);
+}
+
+.page-title {
+    text-align: center;
+}
+
+p,
+li {
+    color: var(--muted);
+}
+
+.note,
+.key {
+    color: var(--accent-dark);
+    font-weight: 700;
+}
+
+code {
+    color: var(--accent-dark);
+    background: var(--accent-light);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 0.12em 0.35em;
+}
+
+/* ---------- Links and focus ---------- */
+
+a,
+a:link,
+a:visited,
+a:active {
+    color: var(--accent-dark);
+    text-decoration: none;
+    transition: color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+a:hover {
+    color: var(--accent);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+    outline: 3px solid rgba(185, 79, 125, 0.35);
+    outline-offset: 3px;
+}
+
+/* ---------- Main containers ---------- */
+
+.container-full,
+.widecontainer {
+    width: 100%;
+    padding: 28px 20px;
+}
+
+.container,
+.widecontainer {
+    max-width: 1180px;
+    margin: 0 auto;
+}
+
+/*bubbles at background*/
+
+.container {
+    padding: clamp(22px, 4vw, 44px);
+    background: rgba(255, 255, 255, 0.54);
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(8px);
+}
+
+.header {
+    margin-bottom: 28px;
+    padding: clamp(28px, 5vw, 56px);
+    background: linear-gradient(135deg, #fff9fc, #ffdbea);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 10px 24px rgba(92, 39, 72, 0.1);
+}
+
+/* ---------- Navigation ---------- */
+
+.navbar {
+    width: 100%;
+    margin-bottom: 28px;
+}
+
+.navbar-list,
+.navbar ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar-item,
+.navbar ul li {
+    float: none;
+    margin: 0;
+    padding: 0;
+}
+
+/*little bubble buttons*/
+.navbar-link,
+.navbar a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 0 16px;
+    color: var(--accent-dark);
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    line-height: 1;
+    text-transform: uppercase;
+    box-shadow: 0 6px 14px rgba(92, 39, 72, 0.08);
+}
+
+.navbar-link:hover,
+.navbar a:hover {
+    color: #ffffff;
+    background: var(--accent);
+    transform: translateY(-2px);
+}
+
+/* ---------- Content sections ---------- */
+
+.section,
+.mid-section,
+.post.date {
+    padding-top: clamp(28px, 5vw, 72px);
+    padding-bottom: clamp(28px, 5vw, 72px);
+}
+.row.section {
+    padding-top: 18px;
+    padding-bottom: 26px;
+}
+
+.post.date h2 {
+    margin-bottom: 6px;
+}
+
+.post.date .date,
+.vlog_date {
+    color: var(--muted);
+    font-size: 0.85rem;
+    font-style: normal;
+}
+
+/* ---------- Project cards ---------- */
+
+.item_container,
+.item_container_wpix {
+    display: flex;
+    gap: 28px;
+    align-items: flex-start;
+    min-height: 0;
+    margin-bottom: 34px;
+    padding: clamp(20px, 3vw, 30px);
+    clear: both;
+    overflow: visible;
+    color: var(--ink);
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 10px 24px rgba(92, 39, 72, 0.11);
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.item_container:hover,
+.item_container_wpix:hover {
+    transform: translateY(-4px);
+    border-color: rgba(185, 79, 125, 0.38);
+    box-shadow: 0 18px 36px rgba(92, 39, 72, 0.17);
+}
+
+.item_left,
+.item_right,
+.item_smallleft,
+.item_largeright {
+    float: none;
+    margin-right: 0;
+}
+
+.item_left,
+.item_smallleft {
+    flex: 0 0 38%;
+    max-width: 420px;
+}
+
+.item_right,
+.item_largeright {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.item_archive {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    margin-bottom: 12px;
+    padding: 16px 18px;
+    color: var(--accent-dark);
+    background: rgba(255, 255, 255, 0.76);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    font-size: 1rem;
+    font-weight: 700;
+    box-shadow: 0 8px 18px rgba(92, 39, 72, 0.08);
+    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.item_archive:hover {
+    color: #ffffff;
+    background: var(--accent);
+    transform: translateX(4px);
+}
+
+.vid_title {
+    margin-bottom: 12px;
+    padding: 12px 14px;
+    color: var(--accent-dark);
+    background: var(--accent-light);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    font-family: "Comfortaa", "Helvetica Neue", Arial, sans-serif;
+    font-weight: 700;
+}
+
+/* ---------- Images and video ---------- */
+
+img,
+video {
+    max-width: 100%;
+    height: auto;
+}
+
+.banner > img,
+.five.columns img,
+.item_left img.videopix,
+.item_right img.videopix,
+.item_smallleft img.smallvideopix,
+.item_largeright img.smallvideopix,
+.item_smallleft img.docpix,
+.item_largeright img.docpix {
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    height: auto;
+    border: 6px solid #ffffff;
+    border-radius: var(--radius-md);
+    box-shadow: 0 10px 22px rgba(92, 39, 72, 0.15);
+    object-fit: cover;
+}
+
+.video-section {
+    margin-top: 48px;
+    text-align: center;
+}
+
+.video-section h3 {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.project-video {
+    display: block;
+    width: min(82%, 860px);
+    height: auto;
+    margin: 0 auto;
+    border: 8px solid #ffffff;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+}
+
+/* ---------- Text boxes ---------- */
+/*quote*/
+.statement_text,
+.ai_text,
+.ac_text {
+    margin-top: 20px;
+    padding: 18px 20px;
+    color: var(--ink);
+    background: rgba(255, 255, 255, 0.82);
+    border: 1px solid var(--line);
+    border-left: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    box-shadow: 0 8px 18px rgba(92, 39, 72, 0.09);
+}
+
+.ai_text {
+    background: #fbf0ff;
+
+}
+
+h2 {
+    text-align: center;
+}
+
+
+
+.ac_text {
+    background: #fff0f8;
+
+}
+
+.stripe {
+    background: rgba(255, 255, 255, 0.58);
+}
+
+ul.disc {
+    list-style: disc;
+    margin-left: 1.4rem;
+}
+
+td,
+th {
+    color: var(--ink);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 900px) {
+    .item_container,
+    .item_container_wpix {
+        flex-direction: column;
+    }
+
+    .item_left,
+    .item_right,
+    .item_smallleft,
+    .item_largeright {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .item_left img.videopix,
+    .item_right img.videopix,
+    .item_smallleft img.smallvideopix,
+    .item_largeright img.smallvideopix,
+    .item_smallleft img.docpix,
+    .item_largeright img.docpix {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    .container-full,
+    .widecontainer {
+        padding: 14px;
+    }
+
+    .container,
+    .header,
+    .item_container,
+    .item_container_wpix {
+        border-radius: 18px;
+    }
+
+    .navbar-list,
+    .navbar ul {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .navbar-link,
+    .navbar a {
+        width: 100%;
+    }
+
+    .project-video {
+        width: 100%;
+    }
+}
+
+
+/*cursor*/
+body {
+  cursor: url("../images/cursor_normal.png") 8 8, auto;
+}
+
+.project-card {
+  position: relative;
+  display: inline-block;
+  cursor: url("../images/cursor_hover.png") 8 8, pointer;
+}
+
+html, body, a, img, div {
+  cursor: url("../images/cursor_normal.png") 0 0, auto;
+}
+
+html:active, body:active, a:active, img:active, div:active {
+  cursor: url("../images/cursor_hover.png") 0 0, auto;
+}
+
+.project-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.project-card .img-hover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.project-card:hover .img-hover {
+  opacity: 1;
+}
+
+.statement_text::before {
+    content: "♡";
+    margin-right: 8px;
+    color: #c55c91;
+}
+
+/* Floating star background */
+
+
+html,
+body {
+    min-height: 100%;
+}
+
+body {
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Make page content stay above the stars */
+body > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* star layer 1 */
+body::before {
+    content: "✦      ✧        ✦     ✧        ✦\A  ✧        ✦       ✧      ✦\A      ✦      ✧        ✦       ✧\A ✧       ✦        ✧      ✦\A    ✦        ✧       ✦        ✧";
+    white-space: pre;
+    position: fixed;
+    top: -20%;
+    left: 0;
+    width: 100%;
+    height: 140%;
+    pointer-events: none;
+    z-index: 0;
+
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 32px;
+    line-height: 150px;
+    letter-spacing: 38px;
+    text-shadow:
+        0 0 8px rgba(255, 255, 255, 0.8),
+        0 0 14px rgba(255, 170, 215, 0.45);
+
+    animation: floatingStars 36s linear infinite;
+}
+
+/* star layer 2 */
+body::after {
+    content: "✧       ✦        ✧       ✦\A    ✦       ✧       ✦       ✧\A ✦        ✧       ✦        ✧\A      ✧       ✦       ✧";
+    white-space: pre;
+    position: fixed;
+    top: -10%;
+    left: 4%;
+    width: 100%;
+    height: 130%;
+    pointer-events: none;
+    z-index: 0;
+
+    color: rgba(197, 92, 145, 0.38);
+    font-size: 22px;
+    line-height: 135px;
+    letter-spacing: 46px;
+    text-shadow:
+        0 0 8px rgba(255, 180, 220, 0.5);
+
+    animation: floatingStarsSlow 52s linear infinite, starTwinkle 3.5s ease-in-out infinite alternate;
+}
+
+@keyframes floatingStars {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-220px);
+    }
+}
+
+@keyframes floatingStarsSlow {
+    from {
+        transform: translateY(0) translateX(0);
+    }
+
+    to {
+        transform: translateY(-180px) translateX(40px);
+    }
+}
+
+@keyframes starTwinkle {
+    from {
+        opacity: 0.35;
+    }
+
+    to {
+        opacity: 0.75;
+    }
+}
+
+
+/* outside background stars */
+body::before {
+    content: "✦   ✧      ✦      ✧    ✦   ✧      ✦\A ✧      ✦   ✧      ✦      ✧   ✦\A   ✦      ✧    ✦   ✧      ✦      ✧\A ✧   ✦      ✧      ✦   ✧      ✦\A      ✦   ✧      ✦      ✧   ✦    ✧\A ✦      ✧   ✦      ✧      ✦   ✧\A   ✧      ✦      ✧   ✦      ✧      ✦\A ✦   ✧      ✦      ✧    ✦   ✧      ✦";
+    white-space: pre;
+    position: fixed;
+    top: 5%;
+    left: -3%;
+    width: 120%;
+    height: 160%;
+    pointer-events: none;
+    z-index: 0;
+
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 30px;
+    line-height: 115px;
+    letter-spacing: 54px;
+    text-shadow:
+        0 0 8px rgba(255, 255, 255, 0.9),
+        0 0 16px rgba(255, 170, 215, 0.5);
+
+    animation: floatingStars 45s linear infinite;
+}
+
+/* second outside star layer */
+body::after {
+    content: "✧      ✦      ✧   ✦      ✧\A    ✦      ✧      ✦      ✧\A ✦      ✧   ✦      ✧      ✦\A      ✧      ✦      ✧   ✦\A ✧   ✦      ✧      ✦      ✧\A    ✦      ✧   ✦      ✧";
+    white-space: pre;
+    position: fixed;
+    top: 10%;
+    left: 2%;
+    width: 115%;
+    height: 150%;
+    pointer-events: none;
+    z-index: 0;
+
+    color: rgba(197, 92, 145, 0.36);
+    font-size: 22px;
+    line-height: 130px;
+    letter-spacing: 68px;
+    text-shadow: 0 0 10px rgba(255, 180, 220, 0.55);
+
+    animation: floatingStarsSlow 60s linear infinite, starTwinkle 4s ease-in-out infinite alternate;
+}
+
+/* subtle stars inside the big bubbles */
+.container {
+    background:
+        radial-gradient(circle at 12% 18%, rgba(255, 255, 255, 0.65) 0 2px, transparent 3px),
+        radial-gradient(circle at 82% 22%, rgba(197, 92, 145, 0.16) 0 2px, transparent 3px),
+        radial-gradient(circle at 35% 70%, rgba(255, 255, 255, 0.55) 0 2px, transparent 3px),
+        radial-gradient(circle at 72% 82%, rgba(197, 92, 145, 0.13) 0 2px, transparent 3px),
+        rgba(255, 255, 255, 0.54);
+    background-size:
+        220px 220px,
+        260px 260px,
+        280px 280px,
+        300px 300px,
+        auto;
+}
+
+/* Sparkle navbar buttons */
+
+.navbar-link,
+.navbar a {
+    position: relative;
+    overflow: visible;
+
+    background: transparent;
+    border: none;
+    box-shadow: none;
+
+    color: var(--accent-dark);
+    padding: 0 26px;
+    min-height: 42px;
+
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+/* left sparkle */
+.navbar-link::before,
+.navbar a::before {
+    content: "✦";
+    position: absolute;
+    left: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #c55c91;
+    font-size: 1rem;
+    text-shadow:
+        0 0 6px rgba(255, 255, 255, 0.9),
+        0 0 10px rgba(255, 160, 215, 0.7);
+}
+
+/* right sparkle */
+.navbar-link::after,
+.navbar a::after {
+    content: "✧";
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #c55c91;
+    font-size: 1rem;
+    text-shadow:
+        0 0 6px rgba(255, 255, 255, 0.9),
+        0 0 10px rgba(255, 160, 215, 0.7);
+}
+
+.navbar-link:hover,
+.navbar a:hover {
+    color: #ffffff;
+    background: rgba(197, 92, 145, 0.42);
+    border-radius: 999px;
+    transform: translateY(-2px);
+    box-shadow: 0 0 18px rgba(255, 170, 220, 0.55);
+}
+
+.navbar-link:hover::before,
+.navbar a:hover::before,
+.navbar-link:hover::after,
+.navbar a:hover::after {
+    animation: sparkleBlink 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes sparkleBlink {
+    from {
+        opacity: 0.45;
+        transform: translateY(-50%) scale(0.85);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(-50%) scale(1.2);
+    }
+}
+
+
+/* Move sparkle navbar closer to the main content */
+
+.navbar {
+    margin-bottom: 6px;
+}
+
+.nav-container {
+    padding: 18px 0 6px 0;
+}
+
+.fancy-divider {
+    width: min(95%, 1080px);
+    margin: 30px auto 28px auto;
+    color: var(--accent-dark);
+    line-height: 1;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    opacity: 0.9;
+}
+
+/* remove the long top bubble behind navbar */
+
+.nav-container {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    backdrop-filter: none;
+    padding: 28px 0;
+}
+
+.nav-container .navbar {
+    margin-bottom: 0;
+}
+
+.nav-container ul {
+    justify-content: center;
+}
+
+.small-space {
+    height: 40px;
+}
+
+.center_link {
+  text-align: center;
+  margin: 20px 0;
+}
+
+/*back to top*/
+.back_top_box {
+  text-align: center;
+  margin: 60px auto 30px auto;
+  font-weight: bold;
+  transition: 0.2s ease;
+  letter-spacing: 2px;
+opacity: 0.5;  
+}
+
+.back_top_box a:hover {
+  transform: translateY(-2px);
+}
